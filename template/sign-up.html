@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SporttStat | Регистрация</title>
+    <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+    <div class="sign-box">
+        <div class="auth-banner">
+            <h1>Один дневник<br>для всех видов спорта</h1>
+                <p>Футбол,баскетбол,зал. Выберите спорт<br>после регистрации.</p>
+
+                    <svg class="tracks" viewBox="0 0 520 322" fill="none">
+                        <g stroke="#42866F" stroke-width="2">
+                            <path d="M12 322 Q12 10 520 10"/>
+                            <path d="M37 322 Q37 37 520 37"/>
+                            <path d="M62 322 Q62 64 520 64"/>
+                            <path d="M87 322 Q87 91 520 91"/>
+                            <path d="M112 322 Q112 118 520 118"/>
+                            <path d="M137 322 Q137 145 520 145"/>
+                            <path d="M162 322 Q162 172 520 172"/>
+                            <path d="M187 322 Q187 199 520 199"/>
+                            <path d="M212 322 Q212 226 520 226"/>
+                            <path d="M237 322 Q237 253 520 253"/>
+                        </g>
+                    </svg>
+        </div>
+        <div class="content">
+            <div class="logo">
+                <i data-lucide="trophy"></i>
+                <span>SportStat</span>
+            </div>
+            <h1>Создать аккаунт</h1>
+            <span>Рады видеть снова. Введите данные от аккаунта.</span>
+            <form action="" method="post">
+                <div class="field">
+                    <label for="name">Имя</label>
+                    <input type="text" name="name" id="name" placeholder="Как вас зовут?">
+                </div>
+                <div class="field">
+                    <label for="login">Логин</label>
+                    <input type="text" name="login" id="login" placeholder="Andrey" required>
+                </div>
+                <div class="field2">
+                    <label for="password">Пароль</label>
+                    <input type="password" name="password" id="password" placeholder="Придумайте пароль" required minlength="8">
+                </div>
+                <button type="submit">Зарегистрироваться</button> 
+                <br>
+                <hr class="line"></hr>
+                <p>Уже есть аккаунт? <a href="sign-in.html">Войти</a></p>
+            </form>
+        </div>
+    </div>
+
+
+    <script src="https://unpkg.com/lucide@1.40.0"></script>
+    <script>
+        lucide.createIcons()
+    </script>
+</body>
+</html>

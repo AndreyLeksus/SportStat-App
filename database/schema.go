@@ -16,5 +16,23 @@ func CreateUserTable(db *sql.DB) error {
 		return err
 	}
 
+	err = AddColumn(db)
+	if err != nil{
+		return err
+	}
+
+	return nil
+}
+
+func AddColumn(db *sql.DB) error{
+	query := `
+	ALTER TABLE users ADD COLUMN name TEXT;
+	`
+
+	_, err := db.Exec(query)
+	if err != nil{
+		return err
+	}
+
 	return nil
 }

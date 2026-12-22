@@ -34,6 +34,7 @@ func main() {
 	api := e.Group("api")
 
 	tmplSign := template.Must(template.ParseFiles("template/sign-in.html"))
+	tmplReg := template.Must(template.ParseFiles("template/sign-up.html"))
 
 	// Вход
 	api.GET("/sign-in", func(c echo.Context) error {
@@ -58,8 +59,10 @@ func main() {
 
 		b, err := repository.UserExist(db, login)
 		if err != nil {
-			fmt.Println("flag2")
-			return err
+			return tmplSign.Execute(c.Response(), model.SignErr{
+				Login: login,
+				ErrUser: err,
+			})
 		}
 
 		if !b {
@@ -85,6 +88,70 @@ func main() {
 
 		return c.Redirect(http.StatusSeeOther, "/")
 
+	})
+
+	//регистрация
+
+	api.GET("/sign-up", func(c echo.Context) error {
+		return tmplReg.Execute(c.Response(), model.RegErr{})
+	})
+
+	api.POST("/sign-up", func(c echo.Context) error {
+		name := c.FormValue("name")
+		login := c.FormValue("login")
+		pass := c.FormValue("password")
+
+		if login == "" {
+			fmt.Println("flag1")
+			return tmplReg.Execute(c.Response(), model.RegErr{
+				Login:    login,
+				ErrLogin: "Строка логина не может быть пустой",
+			})
+		}
+
+		if pass == "" {
+			fmt.Println("flag2")
+			return tmplReg.Execute(c.Response(), model.RegErr{
+				Login:   login,
+				ErrPass: "поле пароля не может быть пустым",
+			})
+		}
+
+		if len(pass) < 8 {
+			fmt.Println("flag3")
+			return tmplReg.Execute(c.Response(), model.SignErr{
+				Login:   login,
+				ErrPass: "длина пароля должна быть не меньше 8",
+			})
+		}
+
+		b, err := repository.UserExist(db, login)
+		if err != nil{
+			fmt.Println("flag4")
+			return tmplReg.Execute(c.Response(), model.RegErr{
+				Login: login,
+				ErrUser: err,
+			})
+		}
+
+		if b{
+			fmt.Println("flag5")
+			return tmplReg.Execute(c.Response(), model.RegErr{
+				Login: login,
+				ErrLogin: "Такой пользователь уже существует!",
+			})
+		}
+
+		err = repository.AddUser(db, name, login, pass)
+		if err != nil{
+			fmt.Println("flag6")
+			fmt.Println(err)
+			return tmplReg.Execute(c.Response(), model.RegErr{
+				ErrUser: err,
+			})
+		}
+
+		return c.Redirect(http.StatusSeeOther, "/create")
 	})
 
 	e.Start(":8080")

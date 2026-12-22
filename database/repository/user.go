@@ -2,13 +2,13 @@ package repository
 
 import "database/sql"
 
-func AddUser(db *sql.DB, login, pass string) error {
+func AddUser(db *sql.DB, name, login, pass string) error {
 	query := `
-	INSERT INTO users(login, pass)
-	VALUES(?,?)
+	INSERT INTO users(name ,login, pass)
+	VALUES(?,?,?)
 	`
 
-	_, err := db.Exec(query, login, pass)
+	_, err := db.Exec(query, name, login, pass)
 	if err != nil {
 		return err
 	}

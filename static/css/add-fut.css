@@ -1,0 +1,138 @@
+*{
+    /* background-color: #D5EFE4; */
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    box-sizing: border-box;
+}
+body{
+    background-color: #f3f7f5;
+    min-height: 100vh;
+    position: relative;
+    isolation: isolate;
+}
+body::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 380px;
+    background-color: #D6EFE5;
+    border-radius: 0 0 40px 40px;
+    z-index: -1;
+}
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+}
+header,
+.content{
+  max-width: 1280px;
+  width: calc(100% - 40px);
+  margin-inline: auto;
+}
+.logo{
+    color: #15382F;
+    font-size: 25px;
+    font-weight: 700;
+}
+.train{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    color: #1B382F;
+}
+.train a{
+    text-decoration: none;
+    color: #1B382F;
+}
+.card{
+    box-sizing: border-box;
+    background-color: white;
+    justify-content: center;
+    align-items: center;
+    margin: 120px 200px;
+    border-radius: 25px;
+    height: auto;
+    width:auto;
+    padding: 40px;
+}
+
+.all{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    margin-top: 30px;
+    gap: 0px 20px;
+}
+.field{
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+}
+.head{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    color: #526F64;
+}
+.head span{
+    font-size: 17px;
+}
+.head h2{
+    color: #123E32;
+    font-weight: bold;
+    font-size: 35px;
+}
+.all input{
+    height: 60px;
+    border-radius: 15px;
+    border: none;
+    background-color: #F3F8F5;
+    padding-left: 20px;
+    margin-top: 15px;
+    font-size: 16px;
+}
+.all label{
+    color: #526F64;
+}
+.but{
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+
+}
+.but button{
+    height: 60px;
+    border-radius: 15px;
+    border: none;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: start;
+    padding-left: 30px;
+    cursor: pointer;
+}
+.save{
+    background-color: #123E32;
+    color: white;
+    width: 60%;
+    transition: 0.3s;
+}
+.close{
+    width: 40%;
+    color: #123E32;
+    background-color: #F3F8F5;
+    transition: 0.3s;
+}
+.save:hover{
+    background-color: #0c2c23;
+}
+.close:hover{
+    background-color: #d1d8d4;
+}
+#date{
+    padding-right: 10px;
+}

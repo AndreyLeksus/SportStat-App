@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportStat | Период</title>
+    <link rel="stylesheet" href="/css/period.css">
+<body>
+    <header>
+        <div class="logo">
+            <i data-lucide="trophy" width="32" height="32"></i>
+            <span>SportStat</span>
+        </div>
+    </header>
+    <main class="content">
+        <div class="calendar">
+            <div class="calendar-header">
+                <h2>Период</h2>
+                <button class="close"><i data-lucide="x"></i></button>
+            </div>
+            <div class="calendar-navigation">
+                <h3 id="month-year"></h3>
+                <div class="calendar-arrows">
+                    <button id="prev-month"><i data-lucide="chevron-left"></i></button>
+                    <button id="next-month"><i data-lucide="chevron-right"></i></button>
+                </div>
+            </div>
+            <div class="calendar-weekdays">
+                <span>Пн</span>
+                <span>Вт</span>
+                <span>Ср</span>
+                <span>Чт</span>
+                <span>Пт</span>
+                <span>Сб</span>
+                <span>Вс</span>
+            </div>
+            <div class="calendar-days"></div>
+            <div class="calendar-footer">
+                <button>Применить</button>
+                <button>Отмена</button>
+            </div>
+        </div>
+    </main>
+
+    
+
+    <script src="https://unpkg.com/lucide@1.40.0"></script>
+    <script>
+        lucide.createIcons()
+    </script>
+    <script>
+    const monthYear = document.querySelector('#month-year');
+    const prevMonth = document.querySelector('#prev-month');
+    const nextMonth = document.querySelector('#next-month');
+    const calendarDays = document.querySelector('.calendar-days');
+
+    // Текущий месяц
+    let currentDate = new Date();
+    currentDate.setDate(1);
+
+    // Начало и конец выбранного периода
+    let startDate = null;
+    let endDate = null;
+
+    // Названия месяцев
+    const months = [
+        'Январь', 'Февраль', 'Март', 'Апрель',
+        'Май', 'Июнь', 'Июль', 'Август',
+        'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'
+    ];
+
+    // Отрисовка календаря
+    function renderCalendar() {
+        const year = currentDate.getFullYear();
+        const month = currentDate.getMonth();
+
+        // Выводим название месяца и год
+        monthYear.textContent = `${months[month]} ${year}`;
+
+        // Очищаем старые числа
+        calendarDays.innerHTML = '';
+
+        // Количество дней в месяце
+        const daysCount = new Date(year, month + 1, 0).getDate();
+
+        // День недели первого числа
+        const firstDay = (new Date(year, month, 1).getDay() + 6) % 7;
+
+        // Добавляем пустые ячейки
+        for (let i = 0; i < firstDay; i++) {
+            const empty = document.createElement('div');
+            calendarDays.appendChild(empty);
+        }
+
+        // Создаём кнопки с числами
+        for (let i = 1; i <= daysCount; i++) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = i;
+
+            const date = new Date(year, month, i);
+
+            // Подсветка начала и конца периода
+            if (
+                (startDate && date.getTime() === startDate.getTime()) ||
+                (endDate && date.getTime() === endDate.getTime())
+            ) {
+                button.classList.add('selected');
+            }
+
+            // Подсветка дат внутри периода
+            if (startDate && endDate &&
+                date > startDate && date < endDate) {
+                button.classList.add('in-range');
+            }
+
+            // Нажатие на число
+            button.addEventListener('click', () => {
+                if (!startDate || endDate) {
+                    startDate = date;
+                    endDate = null;
+                } else if (date < startDate) {
+                    endDate = startDate;
+                    startDate = date;
+                } else {
+                    endDate = date;
+                }
+
+                renderCalendar();
+            });
+
+            calendarDays.appendChild(button);
+        }
+    }
+
+    // Предыдущий месяц
+    prevMonth.addEventListener('click', (event) => {
+        event.preventDefault();
+        currentDate.setMonth(currentDate.getMonth() - 1);
+        renderCalendar();
+    });
+
+    // Следующий месяц
+    nextMonth.addEventListener('click', (event) => {
+        event.preventDefault();
+        currentDate.setMonth(currentDate.getMonth() + 1);
+        renderCalendar();
+    });
+
+    // Показываем календарь при загрузке страницы
+    renderCalendar();
+</script>
+</body>
+</head>
+</body>
+</html>

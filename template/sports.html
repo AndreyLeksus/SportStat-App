@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportStat</title>
+    <link rel="stylesheet" href="/css/sports.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i data-lucide="trophy" width="32" height="32"></i>
+            <span>SportStat</span>
+        </div>
+    </header>
+    <main class="content">
+        <div class="card">
+            <div class="head">
+                <h2>Выберите вид спорта</h2>
+                <button><i data-lucide="x"></i></button>
+            </div>
+            <div id="main">
+                <button>
+                    <div class="i">
+                        <i data-lucide="football"></i>
+                    </div>
+                    <div class="center">
+                        <h3>Футбол</h3>
+                        <span>Матчи, голы и передачи</span>
+                    </div>
+                </button>
+                <button>
+                    <div class="i">
+                        <i data-lucide="dumbbell"></i>
+                    </div>
+                    <div class="center">
+                        <h3>Зал</h3>
+                        <span>Вес, подходы и повторы</span>
+                    </div>
+                </button>
+                <button>
+                    <div class="i">
+                        <i data-lucide="basketball"></i>
+                    </div>
+                    <div class="center">
+                        <h3>Баскетбол</h3>
+                        <span>Броски, Андрей чад</span>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </main>
+
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script>
+        lucide.createIcons()
+    </script>
+
+</body>
+</html>

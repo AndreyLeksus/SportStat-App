@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportStat | Добавление результата</title>
+    <link rel="stylesheet" href="/css/add-fut.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i data-lucide="trophy" width="32" height="32"></i>
+            <span>SportStat</span>
+        </div>
+        <div class="train">
+            <i data-lucide="move-left"></i>
+            <a href="/api/main-page">К тренировкам</a>
+        </div>
+    </header>
+    <form action="/api/football/Add-result" method="post">
+    <main class="content">
+        <div class="card">
+            <div class="head">
+                <span>Футбол / Добавление</span>
+                <h2>Новый результат</h2>
+            </div>
+            <div class="all">
+            
+            <div class="field">
+                <label for="date">Дата</label>
+                <input type="date" name="date" id="date" placeholder="Введите значение" required>
+            </div>
+            <div class="field">
+                <label for="rival">Соперник</label>
+                <input type="text" name="opponent" id="rival" placeholder="Введите значение" required>
+            </div>
+            <div class="field">
+                <label for="score">Счёт</label>
+                <input type="text" name="score" id="score" placeholder="Введите значение" required>
+            </div>
+            <div class="field">
+                <label for="goals">Голы</label>
+                <input type="number" name="goals" id="goals" placeholder="Введите значение" required>
+            </div>
+            <div class="field">
+                <label for="assists">Передачи</label>
+                <input type="number" name="assists" id="assists" placeholder="Введите значение" required>
+            </div>
+            <div class="field">
+                <label for="minutes">Минуты на поле</label>
+                <input type="number" name="minutes" id="minutes" placeholder="Введите значение" required>
+            </div>
+            <div class="field">
+                <label for="grade">Оценка</label>
+                <input type="number" name="grade" id="grade" placeholder="Введите значение" required>
+            </div>
+            <div class="but">
+                <button type="submit" class="save">Сохранить</button>
+                <button type="button" class="close">Отмена</button>
+            </div>
+            </div>
+        </div>
+    </main>
+    </form>
+
+    
+    <script defer src="https://unpkg.com/lucide@1.40.0"></script>
+
+
+</body>
+</html>

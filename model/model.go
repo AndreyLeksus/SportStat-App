@@ -13,3 +13,34 @@ type RegErr struct {
 	ErrPass  string
 	ErrUser  error
 }
+
+type Result struct {
+	Date     string
+	Opponent string
+	Score    string
+	Goals    int
+	Assists  int
+}
+
+type FootPage struct {
+	Login          string
+	Err            error
+	IndividualList []Result
+	RecordGoals    int
+	CountMathes    int
+	CountMinutes   int
+	CountGoals     int
+	CountAssists   int
+}
+
+type AddResult struct {
+	Login string
+	Err   error
+	Res   Result
+}
+
+
+
+type GymPage struct{
+	Login string
+}

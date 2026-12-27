@@ -13,16 +13,16 @@
             <span>SportStat</span>
         </div>
      <div class="tabs">
-            <a href="/api/main-page" >Обзор</a>
+            <a href="/api/main-page">Обзор</a>
             <a href="/api/football/match-history-fut" id="active">Тренировки</a>
-            <a href="">Рекорды</a>
+            <a href="/api/football/records-fut">Рекорды</a>
         </div>
         <div class="profile">
             <span>Андрей Чад</span>
             <img src="/images/avatar.png" alt="Профиль">
         </div>
     </header>
-    <form action="" method="post">
+    <form action="/api/change-sport" method="post" id="sportForm">
         <main class="content">
 
             <div class="toolbar">
@@ -45,7 +45,7 @@
                             <!-- Выпадающий список вариантов -->
                     <div class="sport-options">
                         <!-- 1. Футбол -->
-                        <button type="button" class="sport-option" data-value="football">
+                        <button type="submit" class="sport-option" name="sport" value="football" data-value="football">
                             <svg class="sport-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="12" cy="12" r="10"/>
                                 <polygon points="12 7 16.5 10.5 14.8 16 9.2 16 7.5 10.5"/>
@@ -55,7 +55,7 @@
                         </button>
 
                         <!-- 2. Баскетбол -->
-                        <button type="button" class="sport-option" data-value="basketball">
+                        <button type="submit" class="sport-option" name="sport" value="basketball" disabled title="Баскетбол пока недоступен" data-value="basketball">
                             <svg class="sport-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="12" cy="12" r="10"/>
                                 <path d="M2 12h20"/>
@@ -67,7 +67,7 @@
                         </button>
 
                         <!-- 3. Зал (гантель) -->
-                        <button type="button" class="sport-option" data-value="gym">
+                        <button type="submit" class="sport-option" name="sport" value="gym" data-value="gym">
                             <svg class="sport-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z"/>
                                 <path d="m2.5 21.5 1.4-1.4"/>
@@ -80,7 +80,7 @@
                     </div>
 
                 <!-- Скрытое поле для хранения выбранного value -->
-                    <input type="hidden" name="sport" id="sportValue" value="football">
+                    <input type="hidden" id="sportValue" value="football">
                     </details>
 
                     
@@ -104,13 +104,13 @@
                 <input type="date" id="realDateInput" class="hidden-date-input" name="selected_date">
                 </div>
                 <div class="add-result">
-                    <button>+ Добавить результат</button>
+                    <button type="submit" formmethod="get" formaction="/api/football/Add-result">+ Добавить результат</button>
                 </div>
                 </div>
                 <div class="journal">
                 <div class="head">
                     <h2>Журнал матчей</h2>
-                    <a href="">Все записи</a>
+                    <a href="/api/football/match-history-fut">Все записи</a>
                 </div>
                 {{range .IndividualList}}
                 <table>
@@ -137,6 +137,7 @@
             </div>
         </main>
     </form>
+    <script src="/js/app.js?v=2"></script>
 
 
     <script src="https://unpkg.com/lucide@1.40.0"></script>

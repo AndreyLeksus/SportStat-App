@@ -13,7 +13,7 @@
             <span>SportStat</span>
         </div>
         <div class="tabs">
-            <a href="" id="active">Обзор</a>
+            <a href="/api/main-page" id="active">Обзор</a>
             <a href="">Тренировки</a>
             <a href="">Рекорды</a>
         </div>
@@ -50,7 +50,7 @@
                     </button>
 
                     <!-- 2. Баскетбол -->
-                    <button type="submit" class="sport-option" name="sport" value="basketball" data-value="basketball">
+                    <button type="submit" class="sport-option" name="sport" value="basketball" disabled title="Баскетбол пока недоступен" data-value="basketball">
                         <svg class="sport-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="10"/>
                             <path d="M2 12h20"/>
@@ -99,7 +99,7 @@
             <input type="date" id="realDateInput" class="hidden-date-input" name="selected_date">
             </div>
             <div class="add-result">
-                <button>+ Добавить результат</button>
+                <button type="button">+ Добавить результат</button>
             </div>
             </div>
             <div class="progress-info">

@@ -44,3 +44,8 @@ type AddResult struct {
 type GymPage struct{
 	Login string
 }
+
+
+type Page struct{
+	Login string
+}

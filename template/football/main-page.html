@@ -15,7 +15,7 @@
         <div class="tabs">
             <a href="/api/main-page" id="active">Обзор</a>
             <a href="/api/football/match-history-fut">Тренировки</a>
-            <a href="">Рекорды</a>
+            <a href="/api/football/records-fut">Рекорды</a>
         </div>
         <div class="profile">
             <span>Андрей Чад</span>
@@ -54,7 +54,7 @@
                     </button>
 
                     <!-- 2. Баскетбол -->
-                    <button type="submit" class="sport-option" name="sport" value="basketball" data-value="basketball">
+                    <button type="submit" class="sport-option" name="sport" value="basketball" disabled title="Баскетбол пока недоступен" data-value="basketball">
                         <svg class="sport-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="10"/>
                             <path d="M2 12h20"/>
@@ -153,7 +153,7 @@
             <div class="journal">
                 <div class="head">
                     <h2>Журнал матчей</h2>
-                    <a href="">Все записи</a>
+                    <a href="/api/football/match-history-fut">Все записи</a>
                 </div>
                 {{range .IndividualList}}
                 <table>

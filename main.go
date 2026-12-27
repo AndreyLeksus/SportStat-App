@@ -90,13 +90,14 @@ func main() {
 	tmplSign := template.Must(template.ParseFiles("template/sign-in.html"))
 	tmplReg := template.Must(template.ParseFiles("template/sign-up.html"))
 
-	//главная страница
+	// страница выбора спорта
+	tmplTakeSports := template.Must(template.ParseFiles("template/sports.html"))
 
 	//футбол
 	tmplAddResultfoot := template.Must(template.ParseFiles("template/football/add-fut.html"))
 	tmplFootPage := template.Must(template.ParseFiles("template/football/main-page.html"))
 	tmplMatchHistoryFoot := template.Must(template.ParseFiles("template/football/match-history-fut.html"))
-	// tmplRecordsFoot := template.Must(template.ParseFiles("template/football/records-fut.html"))
+	tmplRecordsFoot := template.Must(template.ParseFiles("template/football/records-fut.html"))
 
 	//Зал
 	tmplGymPage := template.Must(template.ParseFiles("template/gym/main-page.html"))
@@ -304,9 +305,28 @@ func main() {
 
 		c.SetCookie(cookie)
 
-		return c.Redirect(http.StatusSeeOther, "/api/main-page")
+		return c.Redirect(http.StatusSeeOther, "/api/sports")
 	})
 
+	api.GET("/sports", func(c echo.Context) error {
+		return tmplTakeSports.Execute(c.Response(), model.Page{})
+	})
+
+	api.POST("/sports", func(c echo.Context) error {
+		user_id, b := c.Get("user_id").(int)
+		if !b {
+			return c.String(http.StatusNotFound, "404 Not Found")
+		}
+
+		sport := c.FormValue("sport")
+
+		err := repository.UpdateSport(db, user_id, sport)
+		if err != nil{
+			return c.String(http.StatusInternalServerError, "500")
+		}
+
+		return c.Redirect(http.StatusSeeOther, "/api/main-page")
+	})
 	//главная страница
 
 	api.GET("/main-page", func(c echo.Context) error {
@@ -401,10 +421,26 @@ func main() {
 		}
 
 		return tmplMatchHistoryFoot.Execute(c.Response(), model.FootPage{
-			Login: login,
+			Login:          login,
 			IndividualList: result,
 		})
 
+	})
+
+	api.GET("/football/records-fut", func(c echo.Context) error {
+		user_id, b := c.Get("user_id").(int)
+		if !b {
+			return c.String(http.StatusNotFound, "404 Not Found")
+		}
+
+		login, err := repository.GetUserLoginByID(db, user_id)
+		if err != nil {
+			return c.String(http.StatusNotFound, "404 Login Not Found")
+		}
+
+		return tmplRecordsFoot.Execute(c.Response(), model.FootPage{
+			Login: login,
+		})
 	})
 
 	api.POST("/football/Add-result", func(c echo.Context) error {
@@ -444,6 +480,10 @@ func main() {
 			Res:   res,
 		})
 	})
+
+	//Зал
+
+	// api.GET()
 
 	api.POST("/change-sport", func(c echo.Context) error {
 		userID, ok := c.Get("user_id").(int)

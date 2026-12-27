@@ -19,8 +19,8 @@
                 <h2>Выберите вид спорта</h2>
                 <button><i data-lucide="x"></i></button>
             </div>
-            <div id="main">
-                <button>
+            <form id="main" action="/api/sports" method="post">
+                <button type="submit" name="sport" value="football">
                     <div class="i">
                         <i data-lucide="football"></i>
                     </div>
@@ -29,7 +29,7 @@
                         <span>Матчи, голы и передачи</span>
                     </div>
                 </button>
-                <button>
+                <button type="submit" name="sport" value="gym">
                     <div class="i">
                         <i data-lucide="dumbbell"></i>
                     </div>
@@ -38,7 +38,7 @@
                         <span>Вес, подходы и повторы</span>
                     </div>
                 </button>
-                <button>
+                <button type="submit" name="sport" value="basketball" disabled title="Баскетбол пока недоступен">
                     <div class="i">
                         <i data-lucide="basketball"></i>
                     </div>
@@ -47,7 +47,7 @@
                         <span>Броски, Андрей чад</span>
                     </div>
                 </button>
-            </div>
+            </form>
         </div>
     </main>
 

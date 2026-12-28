@@ -319,10 +319,10 @@ table{
   width: 16%;
 }
 .score{
-  width: 15%;
+  width: 13%;
 }
 th.assists{
-  width: 16%;
+  width: 13%;
 }
 tr{
   border-bottom: 1px solid #EBF2EE;
@@ -346,4 +346,10 @@ tbody tr:last-child {
 td:nth-child(2) {
     font-weight: 700;
     color: #0F3229;
+}
+
+
+
+.grade{
+  width: 5%;
 }

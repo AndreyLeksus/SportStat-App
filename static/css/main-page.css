@@ -262,20 +262,32 @@ header,
   width: 22px;
   height: 22px;
 }
-.add-result button {
+.add-result  {
     width: 252px;
     height: 48px;
     background-color: #A1EACB;
-    color: #14392E;
     border: none;
     border-radius: 14px;
     font-size: 16px;
     font-weight: 600;
-    cursor: pointer;
     transition: background-color 0.3s;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    cursor: pointer;
+}
+.add-result a {
+  text-decoration: none;
+  color: #14392E;
+  height: 48px;
+  width: 252px;
+   justify-content: center;
+    align-items: center;
+    display: flex;
 }
 
-.add-result button:hover {
+.add-result:hover {
     background-color: #87DFB9;
 }
 .progress-info{
@@ -345,7 +357,7 @@ div.assists{
   width: 285px;
   height: 160px;
 }
-.records{
+.grades{
   background-color: #B0F0D4;
   display: grid;
   padding: 30px;
@@ -358,7 +370,7 @@ div.assists{
   font-weight: bold;
   color: #123E32;
 }
-.records span{
+.grades span{
   margin-right: 10px;
 }
 .info span{
@@ -411,11 +423,11 @@ table{
 }
 .check,
 .score{
-  width: 15%;
+  width: 13%;
 }
 .pas,
 th.assists{
-  width: 16%;
+  width: 13%;
 }
 tr{
   border-bottom: 1px solid #EBF2EE;
@@ -439,4 +451,7 @@ tbody tr:last-child {
 td:nth-child(2) {
     font-weight: 700;
     color: #0F3229;
+}
+.grade{
+  width: 5%;
 }

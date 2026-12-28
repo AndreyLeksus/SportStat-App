@@ -18,7 +18,7 @@
             <a href="/api/football/records-fut">Рекорды</a>
         </div>
         <div class="profile">
-            <span>Андрей Чад</span>
+            <span>{{.Login}}</span>
             <img src="/images/avatar.png" alt="Профиль">
         </div>
     </header>
@@ -104,7 +104,7 @@
                 <input type="date" id="realDateInput" class="hidden-date-input" name="selected_date">
                 </div>
                 <div class="add-result">
-                    <button type="submit" formmethod="get" formaction="/api/football/Add-result">+ Добавить результат</button>
+                    <a href= "/api/football/Add-result">+ Добавить результат</a>
                 </div>
                 </div>
                 <div class="journal">
@@ -121,6 +121,7 @@
                             <th class="score">Счёт</th>
                             <th class="goal">Голы</th>
                             <th class="assists">Передачи</th>
+                            <th class="grades">Оценка</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -130,6 +131,7 @@
                             <td>{{.Score}}</td>
                             <td>{{.Goals}}</td>
                             <td>{{.Assists}}</td>
+                            <td>{{.Grade}}</td>
                         </tr>
                     </tbody>
                 </table>

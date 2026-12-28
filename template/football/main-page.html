@@ -18,7 +18,7 @@
             <a href="/api/football/records-fut">Рекорды</a>
         </div>
         <div class="profile">
-            <span>Андрей Чад</span>
+            <span>{{.Login}}</span>
             <img src="/images/avatar.png" alt="Профиль">
         </div>
     </header>
@@ -144,9 +144,9 @@
                         <h4>Минут на поле</h4>
                         <p><span>{{.CountMinutes}}</span></p>
                     </div>
-                    <div class="records">
-                        <h4>Рекорд за матч</h4>
-                        <p><span>{{.RecordGoals}}</span>гола</p>
+                    <div class="grades">
+                        <h4>Средняя оценка</h4>
+                        <p><span>{{.GradeAVG}}</span></p>
                     </div>
                 </div>
             </div>
@@ -164,6 +164,7 @@
                             <th class="score">Счёт</th>
                             <th class="goal">Голы</th>
                             <th class="assists">Передачи</th>
+                            <th class="grade">Оценка</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -173,6 +174,7 @@
                             <td>{{.Score}}</td>
                             <td>{{.Goals}}</td>
                             <td>{{.Assists}}</td>
+                            <td>{{.Grade}}</td>
                         </tr>
                     </tbody>
                 </table>

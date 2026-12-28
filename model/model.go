@@ -20,6 +20,7 @@ type Result struct {
 	Score    string
 	Goals    int
 	Assists  int
+	Grade    int
 }
 
 type FootPage struct {
@@ -31,6 +32,7 @@ type FootPage struct {
 	CountMinutes   int
 	CountGoals     int
 	CountAssists   int
+	GradeAVG       float64
 }
 
 type AddResult struct {
@@ -39,13 +41,10 @@ type AddResult struct {
 	Res   Result
 }
 
-
-
-type GymPage struct{
+type GymPage struct {
 	Login string
 }
 
-
-type Page struct{
+type Page struct {
 	Login string
 }

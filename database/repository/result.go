@@ -23,7 +23,7 @@ func AddResult(db *sql.DB, user_id int, match_date, opponent, score string, goal
 func GetResult(db *sql.DB, user_id int) (results []model.Result, err error) {
 
 	query := `
-		SELECT match_date, opponent, score, goals, assists
+		SELECT match_date, opponent, score, goals, assists, grade
 		FROM football_results
 		WHERE user_id = ?
 	`
@@ -43,6 +43,7 @@ func GetResult(db *sql.DB, user_id int) (results []model.Result, err error) {
 			&res.Score,
 			&res.Goals,
 			&res.Assists,
+			&res.Grade, 
 		)
 		if err != nil {
 			return nil, err
@@ -97,4 +98,21 @@ func GetRecordGoals(db *sql.DB, user_id int) (int, error) {
 	}
 
 	return RecordGoals, nil
+}
+
+
+func GetAverageGrade(db *sql.DB, user_id int)(grade float64, err error){
+	query := `
+		SELECT AVG(grade)
+		FROM football_results
+		WHERE user_id = ?
+	`
+
+
+ 	err = db.QueryRow(query, user_id).Scan(&grade)
+	if err != nil{
+		return 0, err
+	}
+
+	return grade, nil
 }

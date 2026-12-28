@@ -321,7 +321,7 @@ func main() {
 		sport := c.FormValue("sport")
 
 		err := repository.UpdateSport(db, user_id, sport)
-		if err != nil{
+		if err != nil {
 			return c.String(http.StatusInternalServerError, "500")
 		}
 
@@ -360,9 +360,9 @@ func main() {
 				fmt.Println(err)
 			}
 
-			recordGoals, err := repository.GetRecordGoals(db, user_id)
-			if err != nil {
-				fmt.Println(err)
+			gradeAVG, err := repository.GetAverageGrade(db, user_id)
+			if err != nil{
+				return c.String(http.StatusBadRequest, "403")
 			}
 
 			return tmplFootPage.Execute(c.Response(), model.FootPage{
@@ -372,7 +372,7 @@ func main() {
 				CountMinutes:   allMinutes,
 				CountGoals:     allGoals,
 				CountAssists:   allAssists,
-				RecordGoals:    recordGoals,
+				GradeAVG:       gradeAVG,
 			})
 
 		case "gym":
@@ -468,6 +468,7 @@ func main() {
 			Score:    score,
 			Goals:    goals,
 			Assists:  assists,
+			Grade:    grade,
 		}
 
 		err = repository.AddResult(db, user_id, date, opponent, score, goals, assists, minutes, float64(grade))

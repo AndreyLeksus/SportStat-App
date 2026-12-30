@@ -84,7 +84,6 @@ func main() {
 	api.File("/period", "template/period.html")
 	api.File("/sports", "template/sports.html")
 	api.File("/gym/main-page", "template/gym/main-page.html")
-	api.File("/football/records-fut", "template/football/records-fut.html")
 
 	// страницы аунтефикации
 	tmplSign := template.Must(template.ParseFiles("template/sign-in.html"))
@@ -438,8 +437,14 @@ func main() {
 			return c.String(http.StatusNotFound, "404 Login Not Found")
 		}
 
+		recordGoals, err := repository.GetRecordGoals(db, user_id)
+		if err != nil {
+			return c.String(http.StatusInternalServerError, "500")
+		}
+
 		return tmplRecordsFoot.Execute(c.Response(), model.FootPage{
-			Login: login,
+			Login:       login,
+			RecordGoals: recordGoals,
 		})
 	})
 
